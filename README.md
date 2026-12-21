@@ -23,9 +23,9 @@ Pour savoir quel Mac tu as : menu Pomme (en haut à gauche) → À propos de ce 
 
 ## 🍎 Installer sur Mac
 
-1. Double-clique sur le zip pour le dézipper.
-2. Glisse **GRIND** dans le dossier **Applications** (choisis **Remplacer** si tu avais déjà GRIND).
-3. Ouvre le **Terminal** et colle ces deux lignes :
+1. Double-clique sur le zip : tu obtiens un dossier **GRIND x.x.x**.
+2. Dans ce dossier, glisse **GRIND** dans le dossier **Applications** (choisis **Remplacer** si tu avais déjà GRIND).
+3. Ouvre le fichier **Commandes Terminal.txt** du même dossier, copie les deux lignes, puis colle-les dans le **Terminal** et appuie sur Entrée :
 
 ```
 xattr -cr /Applications/GRIND.app
