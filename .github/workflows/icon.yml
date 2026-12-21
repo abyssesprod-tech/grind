@@ -1,0 +1,44 @@
+name: Icone macOS
+on:
+  push:
+    paths: ['icon/**', '.github/workflows/icon.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Xcode
+        run: |
+          ls /Applications | grep -i xcode || true
+          xcodebuild -version
+          xcrun actool --version
+      - name: Compile Assets.car
+        run: |
+          mkdir -p out
+          xcrun actool icon/AppIcon.icon --compile out --output-format human-readable-text --notices --warnings --errors \
+            --output-partial-info-plist out/partial.plist --app-icon AppIcon --include-all-app-icons \
+            --enable-on-demand-resources NO --development-region fr --target-device mac \
+            --minimum-deployment-target 11.0 --platform macosx
+          ls -la out
+          cat out/partial.plist
+      - name: Previews
+        run: |
+          IC="$(dirname "$(xcode-select -p)")/Applications/Icon Composer.app/Contents/Executables/ictool"
+          ls -la "$IC" || true
+          for r in Default Dark TintedLight TintedDark ClearLight ClearDark; do
+            "$IC" icon/AppIcon.icon --export-image --output-file "out/preview-$r.png" --platform macOS --rendition $r --width 512 --height 512 --scale 1 || echo "fail $r"
+          done
+          ls -la out
+      - name: Publier sur la branche icon-build
+        run: |
+          git config user.name "grind-bot"; git config user.email "grind-bot@users.noreply.github.com"
+          cp -R out /tmp/out
+          git checkout --orphan icon-build
+          git rm -rf . > /dev/null
+          cp -R /tmp/out ./out
+          git add out
+          git commit -m "Build icone macOS"
+          git push -f origin icon-build
