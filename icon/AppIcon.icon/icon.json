@@ -1,7 +1,7 @@
 {
   "fill-specializations" : [
-    { "value" : { "solid" : "srgb:0.85098,1.00000,0.14118,1.00000" } },
-    { "appearance" : "dark", "value" : { "solid" : "srgb:0.85098,1.00000,0.14118,1.00000" } }
+    { "value" : { "solid" : "srgb:0.07843,0.07451,0.06275,1.00000" } },
+    { "appearance" : "dark", "value" : { "solid" : "srgb:0.07843,0.07451,0.06275,1.00000" } }
   ],
   "groups" : [
     {
@@ -11,8 +11,8 @@
           "name" : "bars",
           "glass" : false,
           "fill-specializations" : [
-            { "value" : { "solid" : "srgb:0.03529,0.03922,0.03922,1.00000" } },
-            { "appearance" : "dark", "value" : { "solid" : "srgb:0.03529,0.03922,0.03922,1.00000" } }
+            { "value" : { "solid" : "srgb:0.77647,0.65098,0.41961,1.00000" } },
+            { "appearance" : "dark", "value" : { "solid" : "srgb:0.77647,0.65098,0.41961,1.00000" } }
           ]
         }
       ],
